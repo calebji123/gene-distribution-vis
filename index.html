@@ -1,0 +1,229 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gene distrubtion viewer</title>
+
+    <!-- Load CSS libraries -->
+    <!-- Add Bootstrap css -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <!-- custom css included -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- GOOGLE FONTS -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto:400,100,300,500,400italic,300italic"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Satisfy"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+  <body>
+    <main class="app-shell container-fluid py-4 px-3 px-lg-4">
+      <section class="intro-panel mb-3">
+        <h1 class="intro-title">Human Gene Distribution by GO Annotation</h1>
+        <p class="intro-text">
+          This interactive viewer maps GO-annotated human genes to genomic
+          positions so you can explore where specific biological functions are
+          concentrated across chromosomes.
+        </p>
+        <div class="intro-grid">
+          <div class="intro-card">
+            <h2 class="intro-card-title">Key Definitions</h2>
+            <ul class="intro-list">
+              <li>
+                <strong>Gene Ontology (GO) Annotation:</strong> A gene
+                classification vocabulary for describing gene function.
+              </li>
+              <li>
+                <strong>GO Term:</strong> A specific functional label (for
+                example, DNA repair).
+              </li>
+              <li>
+                <strong>Chromosomal position:</strong> A gene's location
+                measured in base pairs along a chromosome.
+              </li>
+              <li>
+                <strong>Mb:</strong> Megabase pairs, where 1 Mb = 1,000,000 base
+                pairs.
+              </li>
+            </ul>
+          </div>
+          <div class="intro-card">
+            <h2 class="intro-card-title">How To Use This Viewer</h2>
+            <ul class="intro-list">
+              <li>
+                Select a GO term in the hierarchy to filter matching genes.
+              </li>
+              <li>
+                Click a chromosome label to open the detailed distribution.
+              </li>
+              <li>
+                Hover any gene marker to inspect name, chromosome, and position.
+              </li>
+              <li>Click the chromosome again to return to the full dataset.</li>
+            </ul>
+          </div>
+        </div>
+        <details class="intro-more">
+          <summary>Biological context:</summary>
+          <p>
+            Gene positions can cluster because of chromosome structure,
+            gene-dense regions, or pathway-specific biology. Filtering by GO
+            terms helps you quickly compare broad trends (all genes) versus
+            focused trends (a functional group) in the same genomic coordinate
+            space.
+          </p>
+          <p>
+            The gene-type colors in the chart are grouped into broad categories:
+          </p>
+          <ul class="intro-list">
+            <li>
+              <strong>Protein-coding:</strong> Genes that are translated into
+              proteins.
+            </li>
+            <li>
+              <strong>lncRNA:</strong> Long non-coding RNA genes; RNA products
+              that regulate cellular processes but are not translated into
+              proteins.
+            </li>
+            <li>
+              <strong>Pseudogene:</strong> Gene-like sequences that resemble
+              known genes but are usually non-functional or not translated.
+            </li>
+            <li>
+              <strong>Other:</strong> Additional RNA or ungrouped gene types
+              outside the three main categories above.
+            </li>
+          </ul>
+        </details>
+        <details class="intro-more">
+          <summary>Example:</summary>
+          <p>Specific exploration you can try:</p>
+          <ol class="intro-list">
+            <li>Search for <strong>GO:0006281</strong> and press Enter.</li>
+            <li>Select GO:0006281(DNA repair).</li>
+            <li>Open up chromosome 16 to inspect the distribution.</li>
+            <li>Hover over the higher peaks and search up the genes online.</li>
+            <li>
+              Compare against
+              <strong>GO:0006974 (response to DNA damage stimulus)</strong> to
+              see how the distribution broadens.
+            </li>
+          </ol>
+        </details>
+      </section>
+
+      <div class="row g-3">
+        <section class="col-12 col-lg-3">
+          <aside class="panel control-panel">
+            <h2 class="panel-title">Gene Distribution Viewer</h2>
+            <p class="panel-subtitle">
+              Filter genes by GO ontology term to inspect where those genes fall
+              across all human chromosomes (1-22, X, Y, MT).
+            </p>
+
+            <label for="go-search" class="form-label small-label"
+              >Search GO terms</label
+            >
+            <input
+              id="go-search"
+              class="form-control form-control-sm mb-3"
+              type="text"
+              placeholder="Type GO ID or term name, then press Enter"
+              autocomplete="off"
+              spellcheck="false"
+            />
+
+            <div class="small-label mb-1">GO ontology hierarchy</div>
+            <div id="selected-go" class="selected-go mb-2">
+              Selected: All GO terms
+            </div>
+            <div id="go-tree" class="go-tree mb-3"></div>
+
+            <button
+              id="reset-btn"
+              class="btn btn-sm btn-outline-secondary w-100 mb-3"
+            >
+              Show all genes
+            </button>
+
+            <div class="stats" id="stats"></div>
+          </aside>
+        </section>
+
+        <section class="col-12 col-lg-9">
+          <div class="panel vis-panel">
+            <div class="vis-header">
+              <div>
+                <h2 class="vis-title">Chromosome Distribution</h2>
+                <p class="vis-caption" id="vis-caption">Displaying all genes</p>
+              </div>
+              <div
+                id="gene-type-legend"
+                class="gene-type-legend"
+                aria-label="Gene type legend"
+              ></div>
+            </div>
+            <div id="chart" class="chart-wrap">
+              <div id="chart-loading" class="chart-loading" aria-live="polite">
+                <div class="chart-loading-spinner" aria-hidden="true"></div>
+                <span>Searching GO terms...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="pt-3 mt-3 border-top small text-muted">
+        Data sources:
+        <a
+          href="https://www.ensembl.org/biomart/martview"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Ensembl BioMart</a
+        >
+        (human gene coordinates and GO annotation mappings),
+        <a
+          href="https://geneontology.org/docs/download-ontology/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Gene Ontology Downloads</a
+        >
+        (GO ontology file, e.g., go-basic.obo), and
+        <a
+          href="https://amigo.geneontology.org/amigo"
+          target="_blank"
+          rel="noopener noreferrer"
+          >AmiGO Gene Ontology Browser</a
+        >
+        for GO term reference and exploration.
+      </footer>
+    </main>
+
+    <!-- Add Bootstrap js -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Add content -->
+
+    <!-- d3 included -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

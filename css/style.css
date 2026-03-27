@@ -1,0 +1,467 @@
+:root {
+	--bg: #f4f7f2;
+	--panel: #ffffff;
+	--ink: #1d2b1f;
+	--muted: #55635a;
+	--line: #c9d8cb;
+	--accent: #2f6b4f;
+	--accent-soft: #a4cfaf;
+	--gene: #db6438;
+}
+
+body {
+	margin: 0;
+	font-family: "Roboto", sans-serif;
+	background: linear-gradient(180deg, #f9fbf7 0%, var(--bg) 100%);
+	color: var(--ink);
+}
+
+.intro-panel {
+	background: linear-gradient(135deg, #ffffff 0%, #f4faf3 100%);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 1rem;
+	box-shadow: 0 6px 18px rgba(23, 39, 29, 0.07);
+}
+
+.intro-title {
+	font-size: 1.4rem;
+	margin: 0 0 0.4rem;
+}
+
+.intro-text {
+	margin: 0 0 0.85rem;
+	color: var(--muted);
+	line-height: 1.4;
+	font-size: 0.94rem;
+}
+
+.intro-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.7rem;
+	margin-bottom: 0.6rem;
+}
+
+.intro-card {
+	background: #fbfdf9;
+	border: 1px solid #d7e6d8;
+	border-radius: 10px;
+	padding: 0.65rem 0.75rem;
+}
+
+.intro-card-title {
+	font-size: 0.92rem;
+	margin: 0 0 0.38rem;
+}
+
+.intro-list {
+	margin: 0;
+	padding-left: 1.05rem;
+	font-size: 0.83rem;
+	line-height: 1.38;
+	color: #3b4b40;
+}
+
+.intro-more {
+	font-size: 0.82rem;
+	color: var(--muted);
+	border-top: 1px dashed #cfdfcf;
+	padding-top: 0.45rem;
+}
+
+.intro-more summary {
+	cursor: pointer;
+	font-weight: 500;
+	color: #355746;
+}
+
+.intro-more p {
+	margin: 0.45rem 0 0;
+	line-height: 1.35;
+}
+
+.panel {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 1rem;
+	box-shadow: 0 6px 18px rgba(23, 39, 29, 0.08);
+}
+
+.panel-title {
+	font-size: 1.2rem;
+	margin: 0 0 0.35rem;
+}
+
+.panel-subtitle {
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.35;
+	margin-bottom: 1rem;
+}
+
+.small-label {
+	font-size: 0.78rem;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.selected-go {
+	font-size: 0.8rem;
+	color: var(--muted);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 0.4rem 0.5rem;
+	background: #f8faf7;
+}
+
+.go-tree {
+	max-height: 320px;
+	overflow: auto;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 0.4rem;
+	background: #fbfdfa;
+}
+
+.go-tree-row {
+	display: flex;
+	align-items: center;
+	gap: 0.28rem;
+	margin: 0.08rem 0;
+}
+
+.go-toggle,
+.go-toggle-spacer {
+	width: 1.2rem;
+	min-width: 1.2rem;
+	border: none;
+	background: transparent;
+	color: var(--muted);
+	font-size: 0.75rem;
+	line-height: 1;
+	padding: 0;
+}
+
+.go-toggle {
+	cursor: pointer;
+}
+
+.go-node-btn {
+	flex: 1;
+	text-align: left;
+	border: 1px solid transparent;
+	background: transparent;
+	border-radius: 6px;
+	padding: 0.2rem 0.35rem;
+	font-size: 0.78rem;
+	color: var(--ink);
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+.go-node-btn:hover {
+	background: #edf5ed;
+}
+
+.go-node-btn.active {
+	background: #ddeedd;
+	border-color: #bcd4be;
+	font-weight: 500;
+}
+
+.go-term-count {
+	color: var(--muted);
+	font-size: 0.72rem;
+	margin-left: 0.3rem;
+}
+
+.go-empty {
+	font-size: 0.8rem;
+	color: var(--muted);
+	padding: 0.3rem;
+}
+
+.vis-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 0.85rem;
+	margin-bottom: 0.4rem;
+}
+
+.gene-type-legend {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, max-content));
+	gap: 0.3rem 0.65rem;
+	padding: 0.3rem 0.42rem;
+	border: 1px solid #d7e6d8;
+	border-radius: 8px;
+	background: #fbfdf9;
+	font-size: 0.7rem;
+	line-height: 1.2;
+	color: #3b4b40;
+}
+
+.gene-type-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	white-space: nowrap;
+}
+
+.gene-type-swatch {
+	width: 0.6rem;
+	height: 0.6rem;
+	border-radius: 50%;
+	border: 1px solid rgba(0, 0, 0, 0.16);
+	flex-shrink: 0;
+}
+
+.vis-title {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+.vis-caption {
+	margin: 0.2rem 0 0;
+	color: var(--muted);
+	font-size: 0.88rem;
+}
+
+.vis-instruction {
+	margin: 0.24rem 0 0;
+	color: #2f6b4f;
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+
+.chart-wrap {
+	position: relative;
+	width: 100%;
+	min-height: 680px;
+}
+
+.chart-loading {
+	position: absolute;
+	inset: 0;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background: rgba(249, 252, 248, 0.84);
+	color: #2d4737;
+	font-size: 0.86rem;
+	font-weight: 500;
+	z-index: 20;
+	pointer-events: all;
+}
+
+.chart-loading.visible {
+	display: flex;
+}
+
+.chart-loading-spinner {
+	width: 16px;
+	height: 16px;
+	border: 2px solid #bfd6c1;
+	border-top-color: #2f6b4f;
+	border-radius: 50%;
+	animation: chartSpinner 0.8s linear infinite;
+}
+
+@keyframes chartSpinner {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.stats {
+	border-top: 1px dashed var(--line);
+	padding-top: 0.65rem;
+	font-size: 0.86rem;
+	color: var(--muted);
+}
+
+.stats strong {
+	color: var(--ink);
+}
+
+.chromosome-label {
+	font-size: 12px;
+	fill: var(--muted);
+	cursor: pointer;
+	transition: fill 0.2s ease, font-weight 0.2s ease, opacity 0.2s ease;
+}
+
+.chromosome-label:hover {
+	fill: #2d5742;
+}
+
+.chromosome-label.active {
+	fill: #1d3f2f;
+	font-weight: 700;
+}
+
+.chromosome-label.dimmed {
+	opacity: 0.35;
+}
+
+.chromosome-label.hidden-in-zoom {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.chromosome-line {
+	stroke: var(--accent-soft);
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+.chromosome-line.active {
+	stroke: #2f6b4f;
+	stroke-width: 3.2;
+}
+
+.chromosome-line.dimmed {
+	opacity: 0.2;
+}
+
+.chromosome-line.hidden-in-zoom {
+	opacity: 0;
+}
+
+.snake-path {
+	fill: none;
+	stroke: #2f6b4f;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0;
+}
+
+.snake-bend-connector {
+	stroke: #bfd0c6;
+	stroke-width: 2;
+	stroke-dasharray: 2 4;
+	stroke-linecap: round;
+	opacity: 0.95;
+}
+
+.snake-tick-mark {
+	stroke: #355746;
+	stroke-width: 1;
+}
+
+.snake-length-label {
+	fill: #355746;
+	font-size: 10px;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+.snake-density-layer {
+	pointer-events: none;
+}
+
+.snake-density-area {
+	fill: #d73a3a;
+	opacity: 0.22;
+}
+
+.snake-density-line {
+	fill: none;
+	stroke: #cf2f2f;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0.92;
+}
+
+.gene-dot {
+	opacity: 0.84;
+	cursor: pointer;
+}
+
+.snake-gene-dot {
+}
+
+.gene-dot:hover {
+	stroke: #5d2413;
+	stroke-width: 1.2;
+	opacity: 1;
+}
+
+.empty-note {
+	fill: var(--muted);
+	font-size: 13px;
+}
+
+.gene-tooltip {
+	position: absolute;
+	pointer-events: none;
+	z-index: 40;
+	background: rgba(22, 35, 26, 0.94);
+	color: #f6fbf5;
+	border: 1px solid rgba(180, 216, 187, 0.35);
+	border-radius: 8px;
+	padding: 0.4rem 0.55rem;
+	font-size: 0.75rem;
+	line-height: 1.25;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	max-width: 220px;
+}
+
+/* Gene dot animations */
+@keyframes geneEnter {
+	from {
+		opacity: 0;
+		transform: scale(0);
+	}
+	to {
+		opacity: 0.84;
+		transform: scale(1);
+	}
+}
+
+@keyframes geneExit {
+	from {
+		opacity: 0.84;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0);
+	}
+}
+
+.gene-dot-enter {
+	animation: geneEnter 0.6s ease-out;
+}
+
+.gene-dot-exit {
+	animation: geneExit 0.4s ease-in forwards;
+}
+
+@media (max-width: 992px) {
+	.vis-header {
+		flex-direction: column;
+	}
+
+	.gene-type-legend {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.intro-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.chart-wrap {
+		min-height: 540px;
+	}
+}
